@@ -292,6 +292,9 @@ nav.tabs button.on .i img{filter:none;transform:scale(1.12);animation:hop .45s e
 .sr .sb{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sr mark{background:#ffe08a;color:#121826;border-radius:3px;padding:0 1px}
+mark.title-hl{background:linear-gradient(transparent 35%,#ffe066 35%);color:inherit;padding:0 2px;font-weight:inherit}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) mark.title-hl{background:linear-gradient(transparent 35%,#8a6d00 35%)}}
+:root[data-theme="dark"] mark.title-hl{background:linear-gradient(transparent 35%,#8a6d00 35%)}
 .sk{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px;
   background:var(--accent-soft);color:var(--accent)}
 .sk.k1{background:#fde8dc;color:#c2410c}.sk.k2{background:#e4ecfb;color:#1d4ed8}.sk.k3{background:#efe8fd;color:#6d28d9}.sk.k4{background:var(--warn-soft);color:var(--warn)}
@@ -741,7 +744,7 @@ const DAYS = [
     ],
     notes:[] },
 
-  { date:'2027-01-11', title:'FISS 單板私人課（下午）', subtitle:'13:00–16:00 富良野區，2 人單板私人教練 3 小時', plan:'✅ 教練已訂、已付款',
+  { date:'2027-01-11', title:'FISS 單板私人課（下午）・下課後', titleHl:'夜滑開到 19:30', subtitle:'13:00–16:00 富良野區，2 人單板私人教練 3 小時', plan:'✅ 教練已訂、已付款',
     wx:SKI, hotel:'shinfurano',
     meals:{ b:'飯店', l:'雪場餐廳（上課前吃飽）', d:'待定' },
     timeline:[
@@ -874,18 +877,25 @@ const DAYS = [
     ],
     notes:[] },
 
-  { date:'2027-01-14', title:'最後一天滑雪・夜滑', subtitle:'富良野區滑一整天，夜滑到 18:00；整天待在飯店和雪場，不進市區', plan:'滑雪日（美瑛備用日）',
+  { date:'2027-01-14', title:'最後一天滑雪・富良野起司工房・歓寒村', subtitle:'上午滑雪，中午在飯店吃完搭計程車去起司工房，回來繼續滑，晚上逛歓寒村；不進市區', plan:'滑雪日（美瑛備用日）',
     wx:SKI, hotel:'shinfurano',
-    meals:{ b:'飯店', l:'雪場餐廳', d:'飯店內或飯店附近' },
+    meals:{ b:'飯店', l:'飯店內餐廳', d:'飯店內餐廳' },
     timeline:[
       ['08:30','<b>富良野區</b>滑雪，最後一天，把這幾天練的都用上'],
-      ['12:00','雪場餐廳午餐'],
-      ['13:00','繼續滑；想換換口味就去飯店旁的 <b>Furano Snow Land</b> 玩雪上泛舟（到 16:00）'],
-      ['16:00','<b>夜滑</b>，1/14 週四是平日，到 18:00'],
-      ['18:30','飯店晚餐，泡溫泉，<b>收行李</b>：明天 9:05 退房去札幌'],
+      ['12:00','<b>飯店內餐廳</b>午餐'],
+      ['13:00','請飯店櫃台叫<b>計程車</b> → <b>富良野起司工房</b>（約 5 分）：試吃起司、逛賣店、買起司當伴手禮'],
+      ['14:00','請起司工房幫忙叫計程車 → 回飯店（約 5 分）'],
+      ['14:30','繼續滑雪；平日夜滑到 18:00，想滑就滑'],
+      ['18:00','飯店晚餐'],
+      ['19:00','飯店旁的 <b>ふらの歓寒村</b> 看燈、玩雪上滑圈（<b>最後入場 19:30</b>，20:00 關；介紹在 1/10）'],
+      ['20:00','泡溫泉、<b>收行李</b>：明天 9:05 退房去札幌'],
     ],
-    tlNotes:['明天 1/15 要搭 9:05 的薰衣草巴士，租的雪具今晚就還；買的雪衣、雪靴收進行李箱','1/12 美瑛如果改到 1/13，今天就去北之峰'],
+    tlNotes:['<b>富良野起司工房</b>：冬季（11–3 月）9:00–16:00，1–2 月<b>週一公休</b>，1/14 週四有開；免費入館。計程車單程約 5 分鐘，回程請工房櫃台叫車，叫車可能要等一下','明天 1/15 要搭 9:05 的薰衣草巴士，租的雪具今晚就還；買的雪衣、雪靴收進行李箱','1/12 美瑛如果改到 1/13，今天就去北之峰（起司工房可以挪到 1/13）'],
     places:[
+      { zh:'富良野起司工房', en:'Furano Cheese Factory', img:'5/52/Wine_Cheddar_Brand_of_Furano_Cheese_-_Cheese_Factory_-_Furano_-_Hokkaido_-_Japan_%2848012225498%29.jpg',
+        lat:43.3207, lon:142.3772, q:'Furano Cheese Factory',
+        desc:'離飯店很近的起司工廠，用富良野的牛奶做起司，可以隔著玻璃看製作過程、免費試吃起司，賣店有各種起司和乳製品，隔壁的披薩工房用自家起司烤披薩。入館免費。', tags:['★1/14 午餐後','離飯店 5 分','免費入館'],
+        tips:['<b>營業時間</b>（官網）：11–3 月 9:00–16:00（4–10 月到 17:00）；披薩工房 10:30–16:00','<b>公休</b>：12/31–1/3；<b>1–2 月每週一</b>；1/14 週四有開','<b>冬天沒有</b>：冰淇淋（アイスミルク工房）冬季停賣','<b>交通</b>：離飯店約 2.5 公里，沒有公車，計程車約 5 分鐘（請飯店櫃台叫車），回程請工房幫忙叫車','手作體驗（奶油、起司等）要預約，冬季有沒有開出發前問・電話 <a href="tel:0167231156">0167-23-1156</a>・<a href="https://www.furano-cheese.jp/" target="_blank" rel="noopener">官網 ↗</a>','停車場、步道冬天很滑，官網也提醒過'] },
       { zh:'夜間滑雪', en:'Night Skiing', img:'f/f7/Furano_Snow_Resort_view3.JPG',
         lat:43.3240, lon:142.3500, q:'Furano Ski Resort',
         desc:'富良野區晚上有夜滑，雪道打燈，看著山下富良野市區的燈光滑下來。1/14 是週四（平日），夜滑只到 18:00。', tags:['建議','平日 16:00–18:00'],
@@ -895,10 +905,6 @@ const DAYS = [
         desc:'飯店旁的雪上活動區，雪上泛舟（スノーラフティング，用雪地摩托車拖著橡皮艇）、雪上香蕉船、雪地摩托車，不用預約，滑雪累了可以來玩一下。', tags:['飯店旁','白天'],
         story:[{ img:'https://www.princehotels.co.jp/image/2023_10_lv1_ski_3.jpg', cap:'雪上泛舟（スノーラフティング）' }],
         tips:['<b>2026–27 季</b>：2026/12/12 – 2027/3/31，9:00 – 12:00、13:00 – 16:00（或到日落）','雪上泛舟、香蕉船：每人每次 ¥2,000（約 3 分鐘）','雪地摩托車：1 圈 ¥3,000、2 圈 ¥5,000（工作人員開或自己開）','雪鞋健行（かんじき）1 小時 ¥3,000、租雪橇 1 小時 ¥1,000（都到 15:00）','玩到飽方案 1 小時 ¥6,000、2 小時 ¥9,000，要先預約','受付 0167-22-1425・<a href="https://www.princehotels.co.jp/ski/furano/furanosnowland_infor_2026" target="_blank" rel="noopener">官方說明 ↗</a>'] },
-      { zh:'富良野起司工房', en:'Furano Cheese Factory', img:'5/52/Wine_Cheddar_Brand_of_Furano_Cheese_-_Cheese_Factory_-_Furano_-_Hokkaido_-_Japan_%2848012225498%29.jpg',
-        lat:43.3207, lon:142.3772, q:'Furano Cheese Factory',
-        desc:'離飯店很近的起司工廠，可以試吃起司、喝牛奶、吃起司冰淇淋，隔壁的披薩工房用富良野起司烤披薩。', tags:['建議','離飯店近'],
-        tips:['<b>交通</b>：離飯店約 2.5 公里，沒有公車，搭計程車約 5 分鐘（請飯店櫃台叫車），回程請店家幫忙叫車','有手作奶油、冰淇淋體驗（要預約），冬季營業時間以官網為準'] },
     ],
     notes:[] },
 
@@ -1300,7 +1306,7 @@ function renderDay() {
   $('#day').innerHTML = `
     <div class="day-head">
       <div class="meta"><span class="flag ${flag[0]}">${flag[1]}</span>DAY ${current + 1}・${md(d.date)}（${wk(d.date)}）</div>
-      <h2>${esc(d.title)}</h2>
+      <h2>${esc(d.title)}${d.titleHl ? ` <mark class="title-hl">${esc(d.titleHl)}</mark>` : ''}</h2>
       <div class="small muted">${esc(d.subtitle)}</div>
       ${d.plan ? `<span class="plan-tag">🗓️ ${esc(d.plan)}</span>` : ''}
     </div>
