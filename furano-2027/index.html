@@ -572,6 +572,7 @@ nav.tabs button.on .i img{filter:none;transform:scale(1.12);animation:hop .45s e
 <script>
 /* ---------------- helpers ---------------- */
 const W = (path, w = 960) => {
+  if (path.startsWith('http')) return path;   // non-Wikimedia photo (e.g. official site), used as-is
   const name = path.split('/').pop();
   return `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${w}px-${name}`;
 };
@@ -811,13 +812,15 @@ const DAYS = [
           '巴士在樹附近下車，走約 3 分鐘到拍照點，停留約 20 分鐘。只能站在道路上拍，不能走進雪地（底下是農田和牧草地）。',
         ],
         tips:['<b>集合</b>：四季の情報館（JR 美瑛站走路 1 分，北海道上川郡美瑛町本町 1-2-14），1 樓巴士櫃台報到，出發前 10 分鐘要到（10:45 那班最晚 10:35），<b>要出示 QR code</b>（先截圖）','<b>班次</b>：10:45 → 11:45、13:20 → 14:20、14:50 → 15:50','<b>預約</b>：出發前 2 天截止，取消有手續費；網路顯示額滿時，前一天起四季の情報館可能還有現場票','全程約 1 小時，<b>樹旁沒有廁所</b>，先在四季の情報館上好','美瑛的青池點燈巴士只在週五、六開，1/13 週三沒有，也不會去聖誕樹','地圖上的點是巴士出發的四季の情報館，不是樹的位置'] },
-      { zh:'ふらの歓寒村（夜間燈飾雪地樂園）', en:'Furano Kankan-mura Snow Night Fantasy', img:'f/f9/Shin-furano-price-hotel-2020-01.jpg', imgCap:'冬天的新富良野王子（示意）',
+      { zh:'ふらの歓寒村（夜間燈飾雪地樂園）', en:'Furano Kankan-mura Snow Night Fantasy', img:'https://www.princehotels.co.jp/image/2025_10_lv1_kankanmura_5.jpg', imgCap:'歓寒村的夜間燈飾（官網照片）',
         lat:43.3228, lon:142.3555, q:'ふらの歓寒村',
         desc:'飯店旁約 7 萬顆燈的雪地夜間樂園，有冰雪拍照點、雪上滑圈（スノーチュービング），週五到週日還有狗拉雪橇。滑完雪走過去就到。', tags:['飯店旁','晚上','¥500'],
+        story:[{ img:'https://www.princehotels.co.jp/image/2025_10_lv1_kankanmura_9.jpg', cap:'雪上滑圈（スノーチュービング）' },{ img:'https://www.princehotels.co.jp/image/2025_10_lv1_kankanmura_6.jpg', cap:'狗拉雪橇（週五到週日）' }],
         tips:['<b>2026–27 季</b>：2026/12/23 – 2027/2/28，16:00 – 20:00（最後入場 19:30）','入場 ¥500，含一次雪上滑圈（之後每次 ¥200），不用預約','<b>狗拉雪橇只在週五、六、日</b> 16:00 – 18:30：這趟只有 1/9（六）、1/10（日）晚上有；1/9 21:05 才到飯店，所以只有 <b>1/10</b> 可以','位置：新富良野王子走路約 1 分（富良野 Drama 館左邊）','詢問：0167-23-3388'] },
-      { zh:'Furano Snow Land（雪上活動）', en:'Furano Snow Land', img:'f/f9/Shin-furano-price-hotel-2020-01.jpg', imgCap:'冬天的新富良野王子（示意）',
+      { zh:'Furano Snow Land（雪上活動）', en:'Furano Snow Land', img:'https://www.princehotels.co.jp/image/2023_10_lv1_ski_6.jpg', imgCap:'雪地摩托車拖著雪上香蕉船（官網照片）',
         lat:43.3236, lon:142.3550, q:'Furano Snow Land 新富良野プリンスホテル',
         desc:'飯店旁的雪上活動區，雪上泛舟（スノーラフティング，用雪地摩托車拖著橡皮艇）、雪上香蕉船、雪地摩托車，不用預約，滑雪累了可以來玩一下。', tags:['飯店旁','白天'],
+        story:[{ img:'https://www.princehotels.co.jp/image/2023_10_lv1_ski_3.jpg', cap:'雪上泛舟（スノーラフティング）' }],
         tips:['<b>2026–27 季</b>：2026/12/12 – 2027/3/31，9:00 – 12:00、13:00 – 16:00（或到日落）','雪上泛舟、香蕉船：每人每次 ¥2,000（約 3 分鐘）','雪地摩托車：1 圈 ¥3,000、2 圈 ¥5,000（工作人員開或自己開）','雪鞋健行（かんじき）1 小時 ¥3,000、租雪橇 1 小時 ¥1,000（都到 15:00）','玩到飽方案 1 小時 ¥6,000、2 小時 ¥9,000，要先預約','受付 0167-22-1425・<a href="https://www.princehotels.co.jp/ski/furano/furanosnowland_infor_2026" target="_blank" rel="noopener">官方說明 ↗</a>'] },
       { zh:'富良野起司工房', en:'Furano Cheese Factory', img:'5/52/Wine_Cheddar_Brand_of_Furano_Cheese_-_Cheese_Factory_-_Furano_-_Hokkaido_-_Japan_%2848012225498%29.jpg',
         lat:43.3207, lon:142.3772, q:'Furano Cheese Factory',
